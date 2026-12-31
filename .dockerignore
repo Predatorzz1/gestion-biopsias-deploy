@@ -1,5 +1,6 @@
 # Control de versiones y entorno local
 .git
+.github/
 .gitignore
 .env
 .env.*

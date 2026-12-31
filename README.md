@@ -2,11 +2,13 @@
 
 Aplicación web en **PHP 8.2 + MySQL 8.0** para el registro de pacientes, seguimiento de biopsias con cálculo automático de caducidad **GES (30 días)**, semáforo de alertas preventivas, control de acceso por roles (RBAC), auditoría histórica en JSON mediante triggers y despliegue listo para producción con **Docker**.
 
+[![CI](https://github.com/Predatorzz1/gestion-biopsias-deploy/actions/workflows/ci.yml/badge.svg)](https://github.com/Predatorzz1/gestion-biopsias-deploy/actions/workflows/ci.yml)
 ![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=flat-square&logo=php&logoColor=white)
 ![MySQL 8.0](https://img.shields.io/badge/MySQL-8.0-4479A1?style=flat-square&logo=mysql&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker&logoColor=white)
 ![Pest PHP](https://img.shields.io/badge/Tests-Pest%20PHP-FF2D20?style=flat-square)
 ![AdminLTE 3](https://img.shields.io/badge/UI-AdminLTE%203%20%2F%20Bootstrap%204-3C8DBC?style=flat-square)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=flat-square)](LICENSE)
 
 > [!NOTE]
 > **Datos 100% sintéticos:** Este es un proyecto de portafolio inspirado en el control de oportunidad GES de 30 días en Chile. La base de datos incluida (`database/basededatos.sql`) contiene **500 pacientes y 500 biopsias generadas artificialmente**; no incluye ni procesa datos clínicos reales.
@@ -122,3 +124,9 @@ Para ejecutar solo las pruebas unitarias (sin requerir una instancia MySQL activ
 ## Variables de entorno
 
 Copia [.env.example](.env.example) como `.env` para configuración local o define las variables en tu plataforma de despliegue. Se admiten tanto URLs gestionadas (`MYSQL_URL`, `DATABASE_URL`, `JAWSDB_URL`) como variables individuales (`DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASS`, `DB_NAME`). El listado completo está documentado en [docs/deployment.md](docs/deployment.md#variables-de-entorno).
+
+---
+
+## Licencia
+
+Distribuido bajo la licencia MIT. Consulta [LICENSE](LICENSE) para más detalles.
