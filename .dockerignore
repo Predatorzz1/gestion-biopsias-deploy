@@ -1,0 +1,26 @@
+# Control de versiones y entorno local
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+
+# Dependencias instalables (se instalan limpias dentro del Dockerfile)
+vendor/
+node_modules/
+
+# Pruebas y configuración de tests
+tests/
+phpunit.xml
+.phpunit.result.cache
+
+# Archivos de desarrollo, IDE y documentación
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+docker-compose.yml
+Dockerfile
+README.md
+docs/

@@ -1,0 +1,18 @@
+# Variables de entorno sensibles
+.env
+.env.local
+.env.*.local
+
+# Dependencias instalables
+/vendor/
+/node_modules/
+
+# Caché de pruebas
+/.phpunit.result.cache
+
+# Editor y sistema operativo
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

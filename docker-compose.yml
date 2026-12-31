@@ -1,0 +1,45 @@
+services:
+  app:
+    build: .
+    container_name: hospital_biopsias_app
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: "8080"
+      APP_ENV: development
+      APP_DEBUG: "true"
+      APP_SHOW_DEMO_CREDENTIALS: "true"
+      SEED_ADMIN_USER: ${SEED_ADMIN_USER:-admin}
+      SEED_ADMIN_PASS: ${SEED_ADMIN_PASS:-admin}
+      SEED_MEDICO_USER: ${SEED_MEDICO_USER:-medico}
+      SEED_MEDICO_PASS: ${SEED_MEDICO_PASS:-medico}
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_USER: hospital_user
+      DB_PASS: hospital_pass
+      DB_NAME: hospitaltalca
+      AUTO_SEED_DB: "true"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.0
+    container_name: hospital_biopsias_db
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: hospitaltalca
+      MYSQL_USER: hospital_user
+      MYSQL_PASSWORD: hospital_pass
+    ports:
+      - "3307:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-prootpassword"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  db_data:

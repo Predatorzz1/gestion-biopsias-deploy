@@ -1,0 +1,16 @@
+# Seguridad y redirección hacia /public cuando Apache apunta a la raíz del proyecto.
+# En Docker/Railway el DocumentRoot ya apunta directamente a /public.
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Bloquear acceso directo a directorios internos y archivos de configuración
+    RewriteRule ^(\.env|composer\.(json|lock)|Dockerfile|docker-compose\.yml|README\.md|phpunit\.xml) - [F,L,NC]
+    RewriteRule ^(config|src|views|database|docs|docker|tests|vendor)(/|$) - [F,L,NC]
+
+    # Redirigir solicitudes de la raíz hacia /public/
+    RewriteCond %{REQUEST_URI} !/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
